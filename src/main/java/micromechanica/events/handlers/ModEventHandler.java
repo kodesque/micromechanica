@@ -1,7 +1,10 @@
 package micromechanica.events.handlers;
 
+import micromechanica.events.ExtendedTooltipEvents;
 import micromechanica.events.MachineEvents;
 import micromechanica.events.PropertyEvents;
+import micromechanica.root.ModConfig;
+import micromechanica.util.OldNamesManager;
 import micromechanica.util.RenderMachineInfo;
 import net.minecraftforge.client.event.GuiScreenEvent;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
@@ -59,6 +62,11 @@ public class ModEventHandler {
     @SideOnly(Side.CLIENT)
     public static void onTooltipDraw(ItemTooltipEvent event) {
         PropertyEvents.renderPropertiesTooltip(event);
+
+        if (ModConfig.enableExtendedTooltips) {
+            ExtendedTooltipEvents.drawOldName(event);
+            ExtendedTooltipEvents.drawExtendedTooltip(event);
+        }
     }
 
 }

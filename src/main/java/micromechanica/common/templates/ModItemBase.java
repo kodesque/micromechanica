@@ -2,10 +2,10 @@ package micromechanica.common.templates;
 
 import micromechanica.common.init.ModItems;
 import micromechanica.root.Main;
+import micromechanica.util.OldNamesManager;
 import net.minecraft.client.util.ITooltipFlag;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
@@ -14,7 +14,7 @@ import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 
-public class ModItemBase extends Item  {
+public class ModItemBase extends Item {
 
     List<String> tooltipInfo = new ArrayList<>();
 
@@ -25,6 +25,8 @@ public class ModItemBase extends Item  {
         this.setCreativeTab(Main.tabMod);
 
         ModItems.ITEMS.add(this);
+
+        OldNamesManager.tryAddName(this, name);
     }
 
     @SideOnly(Side.CLIENT)
@@ -37,5 +39,4 @@ public class ModItemBase extends Item  {
     public void addInfoToTooltip(List<String> tooltipInfo) {
         this.tooltipInfo = tooltipInfo;
     }
-
 }

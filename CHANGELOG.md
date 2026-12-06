@@ -1,4 +1,13 @@
 # Micromechanica Changelog
+
+## 0.0.3-ALPHA
+
+---
+
+### Added:
+- Extended tooltips
+- Config handler
+
 ## 0.0.2-ALPHA
 
 ---

@@ -33,6 +33,9 @@ public class Main {
 
     @Mod.EventHandler
     public void preInit(FMLPreInitializationEvent event) {
+
+        ModConfig.init(event.getSuggestedConfigurationFile());
+
         proxy.preInit(event);
         Foundation.preInit(event);
 

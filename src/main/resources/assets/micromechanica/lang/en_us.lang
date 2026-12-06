@@ -10,7 +10,6 @@ itemGroup.tabMicromechanica=I'm Micromechanica!
 item.micromechanica.debug.name=Debug Item
 
 # TOOLS
-
 item.micromechanica.magnifier.name=Magnifying Glass
 item.micromechanica.bloomjar.name=Unfired Bloomjar
 item.micromechanica.bloomjar.fired.name=Fired Bloomjar

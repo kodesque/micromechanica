@@ -1,8 +1,6 @@
 package micromechanica.common.capability;
 
-import com.sun.xml.internal.bind.v2.TODO;
 import micromechanica.api.IChargeStorage;
-import micromechanica.api.ICraftProgress;
 import micromechanica.util.foundation.back.capabilities.BaseArithmetics;
 import net.minecraft.nbt.NBTBase;
 import net.minecraft.nbt.NBTTagCompound;
