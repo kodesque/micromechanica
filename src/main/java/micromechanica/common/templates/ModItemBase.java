@@ -2,7 +2,7 @@ package micromechanica.common.templates;
 
 import micromechanica.common.init.ModItems;
 import micromechanica.root.Main;
-import micromechanica.util.OldNamesManager;
+import micromechanica.util.eyecandy.OldNamesManager;
 import net.minecraft.client.util.ITooltipFlag;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;

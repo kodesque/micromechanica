@@ -1,8 +1,8 @@
 {
-  "": {
-    "category": "block",
+  "initiation": {
+    "category": "player",
     "sounds": [
-      { "name": "", "stream": false }
+      { "name": "micromechanica:initiation", "stream": false }
     ]
   }
 }

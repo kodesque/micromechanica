@@ -1,6 +1,6 @@
 package micromechanica.events;
 
-import micromechanica.util.OldNamesManager;
+import micromechanica.util.eyecandy.OldNamesManager;
 import net.minecraft.block.Block;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemBlock;

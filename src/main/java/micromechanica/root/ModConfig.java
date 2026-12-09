@@ -9,6 +9,7 @@ public class ModConfig {
     private static Configuration config;
 
     public static boolean enableExtendedTooltips;
+    public static boolean enableAdvancementFireworks;
 
     public static void init(File configFile) {
         config = new Configuration(configFile);
@@ -18,18 +19,25 @@ public class ModConfig {
 
     public static void loadConfig() {
 
-        String category = "general";
+        String category = "development";
 
         config.addCustomCategoryComment(
                 category,
-                "DEVELOPMENT"
+                "QUIRKS"
         );
 
         enableExtendedTooltips = config.getBoolean(
                 "enableExtendedTooltips",
                 category,
                 false,
-                "For development purposes, ignore if running in a game environment."
+                "Display technical information (class, oreDict etc.) and old-style translation keys"
+        );
+
+        enableAdvancementFireworks = config.getBoolean(
+                "enableAdvancementFireworks",
+                category,
+                false,
+                "Launch fireworks upon advancement completion"
         );
 
         if (config.hasChanged()) {

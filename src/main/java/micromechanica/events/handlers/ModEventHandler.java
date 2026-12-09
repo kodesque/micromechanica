@@ -1,12 +1,18 @@
 package micromechanica.events.handlers;
 
+import micromechanica.common.items.ItemRedPotion;
+import micromechanica.common.potions.EffectHaywire;
 import micromechanica.events.ExtendedTooltipEvents;
 import micromechanica.events.MachineEvents;
 import micromechanica.events.PropertyEvents;
 import micromechanica.root.ModConfig;
-import micromechanica.util.OldNamesManager;
 import micromechanica.util.RenderMachineInfo;
+import micromechanica.util.eyecandy.AdvancementFirework;
+import net.minecraft.advancements.Advancement;
+import net.minecraft.advancements.FrameType;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraftforge.client.event.GuiScreenEvent;
+import net.minecraftforge.event.entity.player.AdvancementEvent;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 import net.minecraftforge.event.entity.player.PlayerDestroyItemEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -44,6 +50,8 @@ public class ModEventHandler {
     @SideOnly(Side.CLIENT)
     public static void onClientTick(TickEvent.ClientTickEvent event) {
         MachineEvents.handleMouseHold(event);
+
+        EffectHaywire.onEffectEnd(event);
     }
 
     @SubscribeEvent
@@ -66,6 +74,25 @@ public class ModEventHandler {
         if (ModConfig.enableExtendedTooltips) {
             ExtendedTooltipEvents.drawOldName(event);
             ExtendedTooltipEvents.drawExtendedTooltip(event);
+        }
+
+        ItemRedPotion.modifyTooltip(event);
+    }
+
+    @SubscribeEvent
+    public static void onAdvancement(AdvancementEvent event) {
+
+        Advancement advancement = event.getAdvancement();
+        FrameType type;
+
+        if (advancement.getDisplay() != null) {
+            type = event.getAdvancement().getDisplay().getFrame();
+
+            EntityPlayer player = event.getEntityPlayer();
+
+            if (ModConfig.enableAdvancementFireworks) {
+                AdvancementFirework.execute(player, type);
+            }
         }
     }
 

@@ -4,16 +4,15 @@ import micromechanica.api.IChargeStorage;
 import micromechanica.api.ICraftProgress;
 import micromechanica.common.capability.ChargeStorage;
 import micromechanica.common.capability.CraftProgress;
+import micromechanica.common.init.*;
 import micromechanica.util.foundation.back.capabilities.ProviderUniform;
-import micromechanica.common.init.ModBlocks;
-import micromechanica.common.init.ModItems;
-import micromechanica.common.init.ModRecipes;
-import micromechanica.common.init.ModSounds;
 import micromechanica.common.templates.ModMachineBase;
 import micromechanica.root.Main;
 import micromechanica.util.StorageTypes;
 import net.minecraft.block.Block;
 import net.minecraft.enchantment.Enchantment;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.IRecipe;
@@ -52,15 +51,14 @@ public class RegistryHandler {
     public static void onSoundRegister(RegistryEvent.Register<SoundEvent> event)
     {
 
-        ModSounds.initSounds(event.getRegistry());
+        ModSounds.initSounds();
     }
 
     @SubscribeEvent
     public static void onPotionRegister(RegistryEvent.Register<Potion> event)
     {
 
-//        PotionInit.initPotions(event.getRegistry());
-//        PotionInit.initPotionsRemap();
+        ModPotions.initPotions();
 
     }
 
@@ -122,4 +120,5 @@ public class RegistryHandler {
         );
     }
 
-}
+
+    }

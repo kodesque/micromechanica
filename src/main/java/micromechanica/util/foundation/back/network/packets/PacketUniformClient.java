@@ -1,8 +1,7 @@
 package micromechanica.util.foundation.back.network.packets;
 
 import io.netty.buffer.ByteBuf;
-import micromechanica.network.front.EnumFunctions;
-import net.minecraft.item.ItemStack;
+import micromechanica.network.front.ConsumerPackages;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.network.PacketBuffer;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessage;
@@ -16,7 +15,10 @@ import java.util.List;
 
 public class PacketUniformClient implements IMessage {
 
-    private transient EnumFunctions action;
+    /* Attention! Objects cannot be mutated. Upon arrival, the message creates a copy of object and
+    * modifies it instead */
+
+    private transient ConsumerPackages action;
 
     private byte[] bytes;
     private short[] shorts;
@@ -28,14 +30,11 @@ public class PacketUniformClient implements IMessage {
     private char[] chars;
 
     private String[] strings;
-    private ItemStack[] itemStacks;
     private NBTTagCompound[] nbtTags;
 
-    public PacketUniformClient() {
+    public PacketUniformClient() {}
 
-    }
-
-    public PacketUniformClient(EnumFunctions function, Object... variables) {
+    public PacketUniformClient(ConsumerPackages function, Object... variables) {
         this.action = function;
         collectVariables(variables);
     }
@@ -52,7 +51,6 @@ public class PacketUniformClient implements IMessage {
         List<Character> charsList = new ArrayList<>();
 
         List<String> stringsList = new ArrayList<>();
-        List<ItemStack> itemStacksList = new ArrayList<>();
         List<NBTTagCompound> nbtList = new ArrayList<>();
 
         for (Object variable : variables) {
@@ -84,9 +82,6 @@ public class PacketUniformClient implements IMessage {
             } else if (variable instanceof String) {
                 stringsList.add((String) variable);
 
-            } else if (variable instanceof ItemStack) {
-                itemStacksList.add((ItemStack) variable);
-
             } else if (variable instanceof NBTTagCompound) {
                 nbtList.add((NBTTagCompound) variable);
 
@@ -108,7 +103,6 @@ public class PacketUniformClient implements IMessage {
         chars = toCharArray(charsList);
 
         strings = stringsList.toArray(new String[0]);
-        itemStacks = itemStacksList.toArray(new ItemStack[0]);
         nbtTags = nbtList.toArray(new NBTTagCompound[0]);
     }
 
@@ -117,7 +111,7 @@ public class PacketUniformClient implements IMessage {
 
         PacketBuffer buffer = new PacketBuffer(buf);
 
-        action = EnumFunctions.values()[buffer.readInt()];
+        action = ConsumerPackages.values()[buffer.readInt()];
 
         bytes = new byte[buffer.readInt()];
         for (int i = 0; i < bytes.length; i++)
@@ -154,14 +148,6 @@ public class PacketUniformClient implements IMessage {
         strings = new String[buffer.readInt()];
         for (int i = 0; i < strings.length; i++)
             strings[i] = buffer.readString(32767);
-
-        try {
-            itemStacks = new ItemStack[buffer.readInt()];
-            for (int i = 0; i < itemStacks.length; i++)
-                itemStacks[i] = buffer.readItemStack();
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
 
         try {
             nbtTags = new NBTTagCompound[buffer.readInt()];
@@ -216,10 +202,6 @@ public class PacketUniformClient implements IMessage {
         for (String value : strings)
             buffer.writeString(value);
 
-        buffer.writeInt(itemStacks.length);
-        for (ItemStack value : itemStacks)
-            buffer.writeItemStack(value);
-
         buffer.writeInt(nbtTags.length);
         for (NBTTagCompound value : nbtTags)
             buffer.writeCompoundTag(value);
@@ -252,7 +234,6 @@ public class PacketUniformClient implements IMessage {
         for (char value : chars) result.add(value);
 
         result.addAll(Arrays.asList(strings));
-        result.addAll(Arrays.asList(itemStacks));
         result.addAll(Arrays.asList(nbtTags));
 
         return result.toArray();

@@ -1,4 +1,4 @@
-package micromechanica.util;
+package micromechanica.util.eyecandy;
 
 /* if you are an external viewer, ignore this.
 This class doesn't actually influence anything, it's just an eye candy for me. */

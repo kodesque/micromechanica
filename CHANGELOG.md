@@ -1,5 +1,18 @@
 # Micromechanica Changelog
 
+## 0.0.4-ALPHA
+
+---
+
+### Added:
+- "Introductory item" to help people begin with mod progression
+- Haywire potion effect (fancy visuals for the introductory item)
+- Fireworks upon advancement completion
+
+- World data handler
+- (WIP) Advancement handler
+- Super Secret Settings shader handler
+
 ## 0.0.3-ALPHA
 
 ---

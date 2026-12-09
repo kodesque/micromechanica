@@ -6,6 +6,7 @@ import micromechanica.common.init.special.ModDictionary;
 import micromechanica.network.back.proxy.CommonProxy;
 import micromechanica.util.foundation.root.Foundation;
 import net.minecraft.creativetab.CreativeTabs;
+import net.minecraftforge.fml.common.FMLLog;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.Mod.EventHandler;
 import net.minecraftforge.fml.common.SidedProxy;
@@ -33,6 +34,8 @@ public class Main {
 
     @Mod.EventHandler
     public void preInit(FMLPreInitializationEvent event) {
+
+
 
         ModConfig.init(event.getSuggestedConfigurationFile());
 

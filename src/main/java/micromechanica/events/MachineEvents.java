@@ -4,7 +4,7 @@ import micromechanica.common.items.tools.ItemMagnifier;
 import micromechanica.common.templates.ModMachineBase;
 import micromechanica.util.foundation.back.network.Network;
 import micromechanica.util.foundation.back.network.packets.PacketUniformServer;
-import micromechanica.network.front.EnumFunctions;
+import micromechanica.network.front.ConsumerPackages;
 import micromechanica.util.PropertyUtils;
 import micromechanica.util.StorageTypes;
 import micromechanica.util.recipes.MachineRecipeManager;
@@ -17,7 +17,6 @@ import net.minecraft.inventory.Slot;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.client.event.GuiScreenEvent;
 import net.minecraftforge.fml.common.gameevent.TickEvent;
-import net.minecraftforge.items.CapabilityItemHandler;
 import net.minecraftforge.items.IItemHandler;
 import org.lwjgl.input.Mouse;
 
@@ -122,7 +121,7 @@ public class MachineEvents {
                     ItemMagnifier.drawing = true;
 
                     if (ItemMagnifier.hoverTimer >= 100) {
-                        Network.sendPacket(new PacketUniformServer(EnumFunctions.ROLL_PROPERTIES_MAGNIFIER, index), null);
+                        Network.sendPacket(new PacketUniformServer(ConsumerPackages.ROLL_PROPERTIES_MAGNIFIER, index), null);
                         ItemMagnifier.drawing = false;
                         ItemMagnifier.hoverTimer = 0;
                     }

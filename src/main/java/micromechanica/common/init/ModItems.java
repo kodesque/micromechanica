@@ -3,6 +3,7 @@ package micromechanica.common.init;
 import java.util.ArrayList;
 import java.util.List;
 
+import micromechanica.common.items.ItemRedPotion;
 import micromechanica.common.items.machines.ItemFoundry;
 import micromechanica.common.items.machines.ItemGalvanizer;
 import micromechanica.common.items.tools.ItemBloomJar;
@@ -56,6 +57,8 @@ public class ModItems {
     public static Item FLYWHEEL_VIRTUAL;
     public static Item PESTLE_VIRTUAL;
 
+    public static Item RED_POTION;
+
     public static List<Item> ITEMS = new ArrayList<Item>();
 
     public static void initItems(IForgeRegistry<Item> iForgeRegistry) {
@@ -89,6 +92,7 @@ public class ModItems {
         registerItem(ModItems.FLYWHEEL_VIRTUAL = new ModItemVirtualBase("flywheel_virtual"));
         registerItem(ModItems.PESTLE_VIRTUAL = new ModItemVirtualBase("pestle_virtual"));
 
+        registerItem(ModItems.RED_POTION = new ItemRedPotion("red_potion"));
     }
 
     private static Item registerItem(Item item) {
