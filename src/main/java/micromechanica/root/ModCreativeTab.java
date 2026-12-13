@@ -7,6 +7,7 @@ import net.minecraft.block.Block;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
+import net.minecraft.item.ItemBlock;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.NonNullList;
 import net.minecraftforge.fml.relauncher.Side;
@@ -28,17 +29,16 @@ public class ModCreativeTab extends CreativeTabs {
     @SideOnly(Side.CLIENT)
     public void displayAllRelevantItems(NonNullList<ItemStack> list)
     {
-        {
-            for (Block block : ModBlocks.BLOCKS) {
-                Item toAdd = Item.getItemFromBlock(block);
-                list.add(new ItemStack(toAdd));
-            }
 
             for (Item item : ModItems.ITEMS) {
-                if (!(item instanceof ModItemVirtualBase)) {
+                if (!(item instanceof ModItemVirtualBase) && !(item instanceof ItemBlock)) {
                     item.getSubItems(Main.tabMod, list);
                 }
             }
+
+        for (Block block : ModBlocks.BLOCKS) {
+            Item toAdd = Item.getItemFromBlock(block);
+            list.add(new ItemStack(toAdd));
         }
     }
 }

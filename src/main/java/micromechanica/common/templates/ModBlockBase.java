@@ -7,8 +7,6 @@ import net.minecraft.block.material.Material;
 
 public class ModBlockBase extends Block {
 
-    String oldName;
-
     public ModBlockBase(String name, Material materialIn) {
         super(materialIn);
 

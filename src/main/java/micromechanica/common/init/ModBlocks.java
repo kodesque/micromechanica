@@ -3,15 +3,11 @@ package micromechanica.common.init;
 import java.util.ArrayList;
 import java.util.List;
 
-import micromechanica.common.blocks.BlockSilt;
+import micromechanica.blocks.BlockImaginary;
+import micromechanica.blocks.BlockSlabImaginary;
 import micromechanica.common.templates.ModItemBlockBase;
-import micromechanica.common.templates.ModBlockBase;
-import micromechanica.common.templates.building.ModBlockSlab;
-import micromechanica.common.templates.building.ModBlockStairs;
-import micromechanica.common.templates.building.ModBlockWall;
 import micromechanica.root.Main;
 import net.minecraft.block.Block;
-import net.minecraft.block.BlockSlime;
 import net.minecraft.block.material.Material;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemBlock;
@@ -39,6 +35,11 @@ public class ModBlocks {
     public static Block SILT;
     public static Block SWAMP_REED;
 
+    public static Block IMAGINARY_BOOKSHELF;
+    public static Block IMAGINARY_BOOKSHELF_GLOW;
+    public static Block IMAGINARY_PLANKS;
+    public static Block IMAGINARY_SLAB;
+
     public static List<Block> BLOCKS = new ArrayList<Block>();
 
     public static void initBlocks(IForgeRegistry<Block> iForgeRegistry) {
@@ -62,27 +63,32 @@ public class ModBlocks {
 //        registerBlock(ModBlocks.SILT = new BlockSilt("silt"));
 //        registerBlock(ModBlocks.SWAMP_REED = new ModBlockBase("swampReed", Material.PLANTS));
 
+        registerBlock(IMAGINARY_BOOKSHELF = new BlockImaginary("bookshelf_imaginary", Material.WOOD));
+        registerBlock(IMAGINARY_BOOKSHELF_GLOW = new BlockImaginary("bookshelf_imaginary_glow", Material.WOOD));
+
+        registerBlock(IMAGINARY_PLANKS = new BlockImaginary("planks_imaginary", Material.WOOD));
+        registerBlock(IMAGINARY_SLAB = new BlockSlabImaginary(IMAGINARY_PLANKS));
+
     }
 
     private static Block registerBlock(Block block, ItemBlock itemBlock) {
         ForgeRegistries.BLOCKS.register(block);
         itemBlock.setRegistryName(block.getRegistryName());
         ForgeRegistries.ITEMS.register(itemBlock);
-//        proxy.registerModel(itemBlock);
         ModItems.ITEMS.add(itemBlock);
         return block;
     }
 
     private static Block registerBlock(Block block) {
-        ItemBlock itemBlock = new ItemBlock(block);
-        ModItems.ITEMS.add(itemBlock);
-        return registerBlock(block, itemBlock);
-    }
-
-    private static Block registerBlockSpecial(Block block) {
         ForgeRegistries.BLOCKS.register(block);
         return block;
     }
+
+//    private static Block registerBlockSpecial(Block block) {
+//        ForgeRegistries.BLOCKS.register(block);
+//        ModBlocks.BLOCKS.remove(block);
+//        return block;
+//    }
 
     public static void initItemBlocks(IForgeRegistry<Item> iForgeRegistry) {
         for (Block element : ModBlocks.BLOCKS) {

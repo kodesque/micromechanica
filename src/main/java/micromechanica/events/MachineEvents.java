@@ -2,8 +2,8 @@ package micromechanica.events;
 
 import micromechanica.common.items.tools.ItemMagnifier;
 import micromechanica.common.templates.ModMachineBase;
-import micromechanica.util.foundation.back.network.Network;
-import micromechanica.util.foundation.back.network.packets.PacketUniformServer;
+import micromechanica.util.foundation.network.Network;
+import micromechanica.util.foundation.network.packets.PacketUniformServer;
 import micromechanica.network.front.ConsumerPackages;
 import micromechanica.util.PropertyUtils;
 import micromechanica.util.StorageTypes;

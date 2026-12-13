@@ -1,5 +1,25 @@
 # Micromechanica Changelog
 
+## 0.0.5-ALPHA
+
+---
+
+### Added:
+- Guidebook with advanced render
+- Imaginary blocks
+- Basic advancements
+- (ShaderHelper) universal amplification method
+- Reflection handler
+
+### Changed:
+- Red Potion -> Black Sugar
+- Rewrote ModBlockSlab implementation: combined HalfSlab and DoubleSlab, merged ItemSlab functionality; removed type support; now registered by
+- providing parent block;
+
+### Fixed:
+- Advancement granting packets spam
+- ItemBlocks being added to the creative tab twice
+
 ## 0.0.4-ALPHA
 
 ---

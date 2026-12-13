@@ -8,7 +8,7 @@ itemGroup.tabMicromechanica=I'm Micromechanica!
 # ============
 
 item.micromechanica.debug.name=Debug Item
-item.micromechanica.red_potion.name=Red Potion
+item.micromechanica.black_sugar.name=Black Sugar Cube
 
 # TOOLS
 item.micromechanica.magnifier.name=Magnifying Glass
@@ -43,6 +43,14 @@ item.micromechanica.adhesive.name=Adhesive Paste
 item.micromechanica.dry_milk.name=Dry Milk
 
 # ============
+# BLOCKS
+# ============
+
+tile.micromechanica.bookshelf_imaginary.name=Imaginary Bookshelf
+tile.micromechanica.planks_imaginary.name=Imaginary Planks
+tile.micromechanica.slab_planks_imaginary.name=Imaginary Planks Slab
+
+# ============
 # TOOLTIPS
 # ============
 
@@ -51,3 +59,13 @@ tooltip.micromechanica.properties.stiffness=Stiffness:
 tooltip.micromechanica.properties.hardness=Hardness:
 
 tooltip.micromechanica.dry_milk.text=With a slight metallic hint
+
+# ============
+# ADVANCEMENTS
+# ============
+
+advancement.micromechanica.root.title=Disturbing Catch
+advancement.micromechanica.root.description=It's porous to the touch and tastes... sweet?
+
+advancement.micromechanica.beginning.title=Induced Knowledge
+advancement.micromechanica.beginning.description=Ingest a Black Sugar Cube and feast your eyes.

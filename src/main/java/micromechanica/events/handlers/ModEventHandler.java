@@ -1,18 +1,19 @@
 package micromechanica.events.handlers;
 
-import micromechanica.common.items.ItemRedPotion;
+import micromechanica.common.items.ItemBlackSugar;
 import micromechanica.common.potions.EffectHaywire;
 import micromechanica.events.ExtendedTooltipEvents;
 import micromechanica.events.MachineEvents;
 import micromechanica.events.PropertyEvents;
 import micromechanica.root.ModConfig;
+import micromechanica.util.guidebook.LibraryRenderer;
 import micromechanica.util.RenderMachineInfo;
-import micromechanica.util.eyecandy.AdvancementFirework;
-import net.minecraft.advancements.Advancement;
-import net.minecraft.advancements.FrameType;
-import net.minecraft.entity.player.EntityPlayer;
+import micromechanica.util.foundation.eyecandy.AdvancementFirework;
+import net.minecraftforge.client.event.EntityViewRenderEvent;
 import net.minecraftforge.client.event.GuiScreenEvent;
+import net.minecraftforge.client.event.RenderWorldLastEvent;
 import net.minecraftforge.event.entity.player.AdvancementEvent;
+import net.minecraftforge.event.entity.player.ItemFishedEvent;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 import net.minecraftforge.event.entity.player.PlayerDestroyItemEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -52,12 +53,18 @@ public class ModEventHandler {
         MachineEvents.handleMouseHold(event);
 
         EffectHaywire.onEffectEnd(event);
+
+        LibraryRenderer.drawContemplateBar(event);
     }
 
     @SubscribeEvent
     @SideOnly(Side.CLIENT)
-    public static void onRenderTick(TickEvent.RenderTickEvent event) {
+    public static void onRenderTick(TickEvent.RenderTickEvent event) {}
 
+    @SubscribeEvent
+    @SideOnly(Side.CLIENT)
+    public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
+//        ShaderBlind.blind();
     }
 
     @SubscribeEvent
@@ -76,24 +83,36 @@ public class ModEventHandler {
             ExtendedTooltipEvents.drawExtendedTooltip(event);
         }
 
-        ItemRedPotion.modifyTooltip(event);
+        ItemBlackSugar.modifyTooltip(event);
     }
 
     @SubscribeEvent
     public static void onAdvancement(AdvancementEvent event) {
 
-        Advancement advancement = event.getAdvancement();
-        FrameType type;
-
-        if (advancement.getDisplay() != null) {
-            type = event.getAdvancement().getDisplay().getFrame();
-
-            EntityPlayer player = event.getEntityPlayer();
-
-            if (ModConfig.enableAdvancementFireworks) {
-                AdvancementFirework.execute(player, type);
-            }
+        if (ModConfig.enableAdvancementFireworks) {
+            AdvancementFirework.calculateAndLaunch(event);
         }
+    }
+
+    @SubscribeEvent
+    public static void onItemFished(ItemFishedEvent event) {
+
+        ItemBlackSugar.tryFish(event);
+    }
+
+    @SubscribeEvent
+    @SideOnly(Side.CLIENT)
+    public static void onWorldRenderLast(RenderWorldLastEvent event) {
+
+//        ShaderBlind.blind();
+
+        LibraryRenderer.drawLibrary();
+    }
+
+    @SubscribeEvent
+    @SideOnly(Side.CLIENT)
+    public static void onRenderFog(EntityViewRenderEvent.RenderFogEvent event) {
+        LibraryRenderer.drawApproachingMist(event);
     }
 
 }

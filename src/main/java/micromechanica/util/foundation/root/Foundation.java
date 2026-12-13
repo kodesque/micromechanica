@@ -1,7 +1,7 @@
 package micromechanica.util.foundation.root;
 
 import micromechanica.common.init.special.ModTooltips;
-import micromechanica.util.foundation.back.network.Network;
+import micromechanica.util.foundation.network.Network;
 import micromechanica.root.Main;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPostInitializationEvent;

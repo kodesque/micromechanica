@@ -2,7 +2,7 @@ package micromechanica.common.templates;
 
 import micromechanica.common.init.ModItems;
 import micromechanica.root.Main;
-import micromechanica.util.eyecandy.OldNamesManager;
+import micromechanica.util.foundation.eyecandy.OldNamesManager;
 import net.minecraft.client.util.ITooltipFlag;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -16,11 +16,15 @@ import java.util.List;
 
 public class ModItemBase extends Item {
 
-    List<String> tooltipInfo = new ArrayList<>();
+    private List<String> tooltipInfo = new ArrayList<>();
+    private final String[] metaNames;
 
-    public ModItemBase(String name) {
+    public ModItemBase(String name, String... metaNames) {
         this.setRegistryName(name);
         this.setTranslationKey(Main.MODID + "." + name);
+
+        if (metaNames.length > 0) this.setHasSubtypes(true);
+        this.metaNames = metaNames;
 
         this.setCreativeTab(Main.tabMod);
 
@@ -38,5 +42,9 @@ public class ModItemBase extends Item {
 
     public void addInfoToTooltip(List<String> tooltipInfo) {
         this.tooltipInfo = tooltipInfo;
+    }
+
+    public String[] getMetaNames() {
+        return metaNames;
     }
 }

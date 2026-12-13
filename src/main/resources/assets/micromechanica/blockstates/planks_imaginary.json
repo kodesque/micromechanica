@@ -1,0 +1,34 @@
+{
+  "forge_marker": 1,
+  "defaults": {
+    "model": "micromechanica:planks_imaginary"
+  },
+  "variants": {
+    "normal": [
+      {
+        "model": "micromechanica:planks_imaginary"
+      },
+      {
+        "model": "micromechanica:planks_imaginary",
+        "y": 90,
+        "x": 270,
+        "z": 180
+      },
+      {
+        "model": "micromechanica:planks_imaginary",
+        "y": 180,
+        "x": 90,
+        "z": 270
+      },
+      {
+        "model": "micromechanica:planks_imaginary",
+        "y": 270,
+        "x": 90,
+        "z": 180
+      }
+    ],
+    "inventory": [{
+      "transform": "forge:default-block"
+    }]
+  }
+}

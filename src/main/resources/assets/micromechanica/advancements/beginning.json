@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "item": "micromechanica:black_sugar"
+    },
+    "title": {
+      "translate": "advancement.micromechanica.beginning.title"
+    },
+    "description": {
+      "translate": "advancement.micromechanica.beginning.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "parent": "micromechanica:root",
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

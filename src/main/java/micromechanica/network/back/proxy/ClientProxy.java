@@ -25,8 +25,7 @@ public class ClientProxy extends CommonProxy {
     @Override
     public void registerItemVariants(Item item, int meta, String... names) {
         for (String name : names) {
-            ModelBakery.registerItemVariants(item,
-                    new ResourceLocation(Main.MODID, name));
+            ModelBakery.registerItemVariants(item, new ResourceLocation(Main.MODID, name));
         }
     }
 
@@ -39,12 +38,6 @@ public class ClientProxy extends CommonProxy {
     public void registerItemRenderer(Item item, int meta, String id) {
 
         ModelLoader.setCustomModelResourceLocation(item, meta, new ModelResourceLocation(item.getRegistryName(), id));
-    }
-
-    @Override
-    public void registerMetaRenderer(Item item, String name, int meta, String id) {
-
-        ModelLoader.setCustomModelResourceLocation(item, meta, new ModelResourceLocation(name, id));
     }
 
 }

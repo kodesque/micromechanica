@@ -3,16 +3,10 @@ package micromechanica.common.init;
 import java.util.ArrayList;
 import java.util.List;
 
-import micromechanica.common.items.ItemRedPotion;
-import micromechanica.common.items.machines.ItemFoundry;
-import micromechanica.common.items.machines.ItemGalvanizer;
+import micromechanica.common.items.ItemBlackSugar;
 import micromechanica.common.items.tools.ItemBloomJar;
 import micromechanica.common.items.tools.ItemMagnifier;
-import micromechanica.common.items.machines.ItemMixer;
 import micromechanica.common.items.tools.ItemMortar;
-import micromechanica.common.items.machines.ItemReforger;
-import micromechanica.common.items.machines.ItemVatLeech;
-import micromechanica.common.items.machines.ItemVatSlag;
 import micromechanica.common.items.tools.ItemNeedle;
 import micromechanica.common.items.tools.ItemSpindle;
 import micromechanica.common.templates.ModItemBase;
@@ -57,7 +51,7 @@ public class ModItems {
     public static Item FLYWHEEL_VIRTUAL;
     public static Item PESTLE_VIRTUAL;
 
-    public static Item RED_POTION;
+    public static Item BLACK_SUGAR;
 
     public static List<Item> ITEMS = new ArrayList<Item>();
 
@@ -92,13 +86,21 @@ public class ModItems {
         registerItem(ModItems.FLYWHEEL_VIRTUAL = new ModItemVirtualBase("flywheel_virtual"));
         registerItem(ModItems.PESTLE_VIRTUAL = new ModItemVirtualBase("pestle_virtual"));
 
-        registerItem(ModItems.RED_POTION = new ItemRedPotion("red_potion"));
+        registerItem(ModItems.BLACK_SUGAR = new ItemBlackSugar("black_sugar"));
     }
 
     private static Item registerItem(Item item) {
         ForgeRegistries.ITEMS.register(item);
 
         Main.proxy.registerItemRenderer(item, 0, "inventory");
+
+        if (item instanceof ModItemBase && item.getHasSubtypes()) {
+
+            for (int i = 0; i < ((ModItemBase)item).getMetaNames().length; i++) {
+                Main.proxy.registerItemVariants(item, i, ((ModItemBase)item).getMetaNames());
+            }
+        }
+
         return item;
     }
 

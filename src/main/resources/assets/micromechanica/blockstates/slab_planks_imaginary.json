@@ -1,0 +1,30 @@
+{
+  "forge_marker": 1,
+  "variants": {
+    "half=0": {
+      "model": "micromechanica:templates/slab_equal",
+      "textures": {
+        "all": "micromechanica:blocks/planks_imaginary"
+      }
+    },
+    "half=1": {
+      "model": "micromechanica:templates/slab_equal",
+      "x": 180,
+      "textures": {
+        "all": "micromechanica:blocks/planks_imaginary"
+      }
+    },
+    "half=2": {
+      "model": "minecraft:cube_all",
+      "textures": {
+        "all": "micromechanica:blocks/planks_imaginary"
+      }
+    },
+    "inventory": {
+      "model": "micromechanica:templates/slab_equal",
+      "textures": {
+        "all": "micromechanica:blocks/planks_imaginary"
+      }
+    }
+  }
+}

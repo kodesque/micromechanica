@@ -27,12 +27,12 @@ public enum ConsumerPackages {
     GRANT_BEGINNER_ADVANCEMENT((ctx, args) -> {
        EntityPlayerMP player = ctx.getServerHandler().player;
 
-        ResourceLocation id = new ResourceLocation(Main.MODID, "first_diamond");
+        ResourceLocation id = new ResourceLocation(Main.MODID, "beginning");
 
         Advancement advancement = player.server.getAdvancementManager().getAdvancement(id);
 
         if (advancement != null) {
-            player.getAdvancements().grantCriterion(advancement, "unlock");
+            player.getAdvancements().grantCriterion(advancement, "impossible");
         }
     });
 

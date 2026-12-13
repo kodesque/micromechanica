@@ -3,7 +3,6 @@ package micromechanica.common.world;
 import micromechanica.root.Main;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
-import net.minecraft.nbt.NBTTagString;
 import net.minecraft.world.World;
 import net.minecraft.world.storage.MapStorage;
 import net.minecraft.world.storage.WorldSavedData;
@@ -15,7 +14,7 @@ public class ModWorldData extends WorldSavedData {
 
     private static final String BEGINNERS_KEY = Main.MODID + "beginners";
 
-    private ArrayList<UUID> begginers = new ArrayList<>();
+    private ArrayList<UUID> beginners = new ArrayList<>();
 
     public ModWorldData() {
         super(BEGINNERS_KEY);
@@ -27,7 +26,7 @@ public class ModWorldData extends WorldSavedData {
 
     @Override
     public void readFromNBT(NBTTagCompound nbt) {
-        begginers.clear();
+        beginners.clear();
 
         NBTTagList list = nbt.getTagList(BEGINNERS_KEY, 8);
 
@@ -35,7 +34,7 @@ public class ModWorldData extends WorldSavedData {
             NBTTagCompound entry = list.getCompoundTagAt(i);
             UUID uuid = entry.getUniqueId("UUID");
 
-            begginers.add(uuid);
+            beginners.add(uuid);
         }
     }
 
@@ -43,7 +42,7 @@ public class ModWorldData extends WorldSavedData {
     public NBTTagCompound writeToNBT(NBTTagCompound nbt) {
         NBTTagList list = new NBTTagList();
 
-        for (UUID uuid : begginers) {
+        for (UUID uuid : beginners) {
             NBTTagCompound entry = new NBTTagCompound();
             entry.setUniqueId("UUID", uuid);
             list.appendTag(entry);
@@ -55,7 +54,7 @@ public class ModWorldData extends WorldSavedData {
     }
 
     public ArrayList<UUID> getValue() {
-        return begginers;
+        return beginners;
     }
 
     public void addEntrySmart(UUID entry) {
@@ -67,7 +66,7 @@ public class ModWorldData extends WorldSavedData {
 
     public boolean doesAlreadyContain(UUID entry) {
 
-        for (UUID id : begginers) {
+        for (UUID id : beginners) {
             if (id.equals(entry)) {
                 return true;
             }
@@ -77,12 +76,12 @@ public class ModWorldData extends WorldSavedData {
     }
 
     public void addEntry(UUID entry) {
-        begginers.add(entry);
+        beginners.add(entry);
         markDirty();
     }
 
     public void removeEntry(String entry) {
-        begginers.remove(entry);
+        beginners.remove(entry);
         markDirty();
     }
 
