@@ -3,8 +3,8 @@ package micromechanica.events;
 import java.util.ArrayList;
 import java.util.List;
 
-import micromechanica.util.PropertyUtils;
-import micromechanica.util.PropertyUtils.PropertyBundle;
+import micromechanica.util.other.PropertyUtils;
+import micromechanica.util.other.PropertyUtils.PropertyBundle;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.item.ItemArmor;

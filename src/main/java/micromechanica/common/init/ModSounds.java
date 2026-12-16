@@ -1,10 +1,8 @@
 package micromechanica.common.init;
 
-import micromechanica.common.templates.ModSoundBase;
-import net.minecraft.potion.Potion;
+import micromechanica.util.underlay.templates.ModSoundBase;
 import net.minecraft.util.SoundEvent;
 import net.minecraftforge.fml.common.registry.ForgeRegistries;
-import net.minecraftforge.registries.IForgeRegistry;
 
 public class ModSounds {
 

@@ -1,7 +1,7 @@
 package micromechanica.common.capability;
 
 import micromechanica.api.IChargeStorage;
-import micromechanica.util.foundation.capabilities.BaseArithmetics;
+import micromechanica.util.underlay.capabilities.BaseArithmetics;
 import net.minecraft.nbt.NBTBase;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.EnumFacing;

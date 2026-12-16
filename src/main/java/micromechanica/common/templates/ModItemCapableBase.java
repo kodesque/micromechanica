@@ -1,11 +1,10 @@
 package micromechanica.common.templates;
 
 import akka.japi.Pair;
-import micromechanica.api.IChargeStorage;
-import micromechanica.api.ICraftProgress;
 import micromechanica.common.capability.ChargeStorage;
 import micromechanica.common.capability.CraftProgress;
-import micromechanica.util.StorageTypes;
+import micromechanica.util.other.StorageTypes;
+import micromechanica.util.underlay.templates.ModItemBase;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.energy.CapabilityEnergy;
 import net.minecraftforge.fluids.capability.CapabilityFluidHandler;

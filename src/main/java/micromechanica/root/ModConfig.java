@@ -10,6 +10,7 @@ public class ModConfig {
 
     public static boolean enableExtendedTooltips;
     public static boolean enableAdvancementFireworks;
+    public static boolean ignoreLimitations;
 
     public static void init(File configFile) {
         config = new Configuration(configFile);
@@ -19,7 +20,7 @@ public class ModConfig {
 
     public static void loadConfig() {
 
-        String category = "development";
+        String category = "developer's";
 
         config.addCustomCategoryComment(
                 category,
@@ -37,7 +38,19 @@ public class ModConfig {
                 "enableAdvancementFireworks",
                 category,
                 false,
-                "Launch fireworks upon advancement completion"
+                "Launch fireworks upon an advancement completion"
+        );
+
+        config.addCustomCategoryComment(
+                category,
+                "DEBUGGING"
+        );
+
+        ignoreLimitations = config.getBoolean(
+                "ignoreLimitations",
+                category,
+                false,
+                "Allows performing certain scripted actions more than once"
         );
 
         if (config.hasChanged()) {

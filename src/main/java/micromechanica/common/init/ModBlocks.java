@@ -3,15 +3,19 @@ package micromechanica.common.init;
 import java.util.ArrayList;
 import java.util.List;
 
-import micromechanica.blocks.BlockImaginary;
-import micromechanica.blocks.BlockSlabImaginary;
-import micromechanica.common.templates.ModItemBlockBase;
+import micromechanica.common.blocks.BlockImaginary;
+import micromechanica.common.blocks.BlockSlabImaginary;
+import micromechanica.util.underlay.templates.ModItemBlockBase;
 import micromechanica.root.Main;
+import micromechanica.common.blocks.tiles.BlockLibraryEntryMarker;
+import micromechanica.util.underlay.templates.ModBlockTileBase;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemBlock;
+import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fml.common.registry.ForgeRegistries;
+import net.minecraftforge.fml.common.registry.GameRegistry;
 import net.minecraftforge.registries.IForgeRegistry;
 
 public class ModBlocks {
@@ -36,9 +40,9 @@ public class ModBlocks {
     public static Block SWAMP_REED;
 
     public static Block IMAGINARY_BOOKSHELF;
-    public static Block IMAGINARY_BOOKSHELF_GLOW;
     public static Block IMAGINARY_PLANKS;
     public static Block IMAGINARY_SLAB;
+    public static Block ENTRY_MARKER;
 
     public static List<Block> BLOCKS = new ArrayList<Block>();
 
@@ -64,7 +68,7 @@ public class ModBlocks {
 //        registerBlock(ModBlocks.SWAMP_REED = new ModBlockBase("swampReed", Material.PLANTS));
 
         registerBlock(IMAGINARY_BOOKSHELF = new BlockImaginary("bookshelf_imaginary", Material.WOOD));
-        registerBlock(IMAGINARY_BOOKSHELF_GLOW = new BlockImaginary("bookshelf_imaginary_glow", Material.WOOD));
+        registerBlock(ENTRY_MARKER = new BlockLibraryEntryMarker("entry_marker", Material.WOOD));
 
         registerBlock(IMAGINARY_PLANKS = new BlockImaginary("planks_imaginary", Material.WOOD));
         registerBlock(IMAGINARY_SLAB = new BlockSlabImaginary(IMAGINARY_PLANKS));
@@ -81,14 +85,16 @@ public class ModBlocks {
 
     private static Block registerBlock(Block block) {
         ForgeRegistries.BLOCKS.register(block);
+
+        if (block instanceof ModBlockTileBase) {
+            GameRegistry.registerTileEntity(
+                    ((ModBlockTileBase)block).getTileClass(),
+                    new ResourceLocation(Main.MODID, block.getRegistryName().getPath())
+            );
+        }
+
         return block;
     }
-
-//    private static Block registerBlockSpecial(Block block) {
-//        ForgeRegistries.BLOCKS.register(block);
-//        ModBlocks.BLOCKS.remove(block);
-//        return block;
-//    }
 
     public static void initItemBlocks(IForgeRegistry<Item> iForgeRegistry) {
         for (Block element : ModBlocks.BLOCKS) {

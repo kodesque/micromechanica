@@ -7,8 +7,8 @@ import micromechanica.events.MachineEvents;
 import micromechanica.events.PropertyEvents;
 import micromechanica.root.ModConfig;
 import micromechanica.util.guidebook.LibraryRenderer;
-import micromechanica.util.RenderMachineInfo;
-import micromechanica.util.foundation.eyecandy.AdvancementFirework;
+import micromechanica.util.other.RenderMachineInfo;
+import micromechanica.util.underlay.eyecandy.AdvancementFirework;
 import net.minecraftforge.client.event.EntityViewRenderEvent;
 import net.minecraftforge.client.event.GuiScreenEvent;
 import net.minecraftforge.client.event.RenderWorldLastEvent;
@@ -60,12 +60,6 @@ public class ModEventHandler {
     @SubscribeEvent
     @SideOnly(Side.CLIENT)
     public static void onRenderTick(TickEvent.RenderTickEvent event) {}
-
-    @SubscribeEvent
-    @SideOnly(Side.CLIENT)
-    public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
-//        ShaderBlind.blind();
-    }
 
     @SubscribeEvent
     @SideOnly(Side.CLIENT)

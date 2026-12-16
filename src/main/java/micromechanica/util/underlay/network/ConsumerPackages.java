@@ -1,0 +1,47 @@
+package micromechanica.util.underlay.network;
+
+import micromechanica.root.Main;
+import micromechanica.util.other.PropertyUtils;
+import net.minecraft.advancements.Advancement;
+import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraft.item.ItemStack;
+import net.minecraft.util.ResourceLocation;
+import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
+
+import java.util.Random;
+import java.util.function.BiConsumer;
+
+public enum ConsumerPackages {
+
+    ROLL_PROPERTIES_MAGNIFIER((ctx, args) -> {
+        int index = (int) args[0];
+        ItemStack stack = ctx.getServerHandler().player.inventory.getStackInSlot(index);
+
+        PropertyUtils.rollAndWriteProperties(stack, new Random());
+
+    }),
+
+    GRANT_BEGINNER_ADVANCEMENT((ctx, args) -> {
+       EntityPlayerMP player = ctx.getServerHandler().player;
+
+        ResourceLocation id = new ResourceLocation(Main.MODID, "beginning");
+
+        Advancement advancement = player.server.getAdvancementManager().getAdvancement(id);
+
+        if (advancement != null) {
+            player.getAdvancements().grantCriterion(advancement, "impossible");
+        }
+    });
+
+    private final BiConsumer<MessageContext, Object[]> function;
+
+    ConsumerPackages(BiConsumer<MessageContext, Object[]> function) {
+        this.function = function;
+    }
+
+    public void execute(MessageContext context, Object[] args) {
+        function.accept(context, args);
+    }
+}
+
+

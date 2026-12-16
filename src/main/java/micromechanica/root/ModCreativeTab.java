@@ -29,12 +29,11 @@ public class ModCreativeTab extends CreativeTabs {
     @SideOnly(Side.CLIENT)
     public void displayAllRelevantItems(NonNullList<ItemStack> list)
     {
-
-            for (Item item : ModItems.ITEMS) {
-                if (!(item instanceof ModItemVirtualBase) && !(item instanceof ItemBlock)) {
-                    item.getSubItems(Main.tabMod, list);
-                }
+        for (Item item : ModItems.ITEMS) {
+            if (!(item instanceof ModItemVirtualBase) && !(item instanceof ItemBlock)) {
+                item.getSubItems(Main.tabMod, list);
             }
+        }
 
         for (Block block : ModBlocks.BLOCKS) {
             Item toAdd = Item.getItemFromBlock(block);

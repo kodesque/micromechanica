@@ -1,6 +1,6 @@
 package micromechanica.common.items;
 
-import micromechanica.common.templates.ModItemBase;
+import micromechanica.util.underlay.templates.ModItemBase;
 
 public class ItemCorpus extends ModItemBase {
     public ItemCorpus(String name, String... metaNames) {

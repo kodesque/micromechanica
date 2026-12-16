@@ -1,5 +1,27 @@
 # Micromechanica Changelog
 
+## 0.0.6-ALPHA
+
+---
+
+### Added:
+- "Logical" library structure for actually storing the entry positions
+- "Entry marker" block for organizing the 3D space entry management
+- Blur shader on library's disappearance
+- TileEntity basic class; automatic TileEntity detection/registration
+- TileEntity automatic data serialization/deserealization
+- Universal WorldData handler
+
+### Changed:
+- "Foundation" -> "Underlay"
+- Moved finished utility classes to .underlay
+- Summoning the library now requires pressing ctrl + right click
+
+### Fixed:
+- Library summoning logic suppressing any status information shown to player
+
+### Removed:
+
 ## 0.0.5-ALPHA
 
 ---
@@ -28,9 +50,6 @@
 - "Introductory item" to help people begin with mod progression
 - Haywire potion effect (fancy visuals for the introductory item)
 - Fireworks upon advancement completion
-
-- World data handler
-- (WIP) Advancement handler
 - Super Secret Settings shader handler
 
 ## 0.0.3-ALPHA

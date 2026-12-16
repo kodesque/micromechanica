@@ -49,6 +49,7 @@ item.micromechanica.dry_milk.name=Dry Milk
 tile.micromechanica.bookshelf_imaginary.name=Imaginary Bookshelf
 tile.micromechanica.planks_imaginary.name=Imaginary Planks
 tile.micromechanica.slab_planks_imaginary.name=Imaginary Planks Slab
+tile.micromechanica.entry_marker.name=Entry Position Marker
 
 # ============
 # TOOLTIPS

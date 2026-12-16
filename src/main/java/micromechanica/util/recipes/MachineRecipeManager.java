@@ -3,7 +3,7 @@ package micromechanica.util.recipes;
 import akka.japi.Pair;
 import micromechanica.api.ICraftProgress;
 import micromechanica.common.templates.ModMachineBase;
-import micromechanica.util.StorageTypes;
+import micromechanica.util.other.StorageTypes;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.Ingredient;

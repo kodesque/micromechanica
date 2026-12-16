@@ -1,10 +1,9 @@
 package micromechanica.util.guidebook;
 
 import micromechanica.common.init.ModBlocks;
-import micromechanica.util.foundation.Reflector;
-import micromechanica.util.foundation.shaders.DefaultShaders;
-import micromechanica.util.foundation.shaders.ShaderHelper;
-import net.minecraft.block.state.IBlockState;
+import micromechanica.util.underlay.Reflector;
+import micromechanica.util.underlay.shaders.DefaultShaders;
+import micromechanica.util.underlay.shaders.ShaderHelper;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.BlockRendererDispatcher;
 import net.minecraft.client.renderer.BufferBuilder;
@@ -18,7 +17,10 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.text.TextComponentString;
 import net.minecraft.world.gen.structure.template.Template;
 import net.minecraftforge.client.event.EntityViewRenderEvent;
+import net.minecraftforge.fml.common.ObfuscationReflectionHelper;
 import net.minecraftforge.fml.common.gameevent.TickEvent;
+import net.minecraftforge.fml.relauncher.ReflectionHelper;
+import org.lwjgl.input.Keyboard;
 import org.lwjgl.input.Mouse;
 import org.lwjgl.opengl.GL11;
 
@@ -30,7 +32,7 @@ import java.util.UUID;
 
 public class LibraryRenderer {
 
-    public static final String PATH = "/assets/micromechanica/structures/library.nbt";
+    public static final String PATH = "/assets/micromechanica/structures/library_visual.nbt";
     public static final BlockPos SHIFT = new BlockPos(-7, -5, -7);
 
     public static LinkedHashMap<UUID, Long> holding = new LinkedHashMap<>();
@@ -40,6 +42,7 @@ public class LibraryRenderer {
     public static List<Template.BlockInfo> blockList;
     public static List<BlockPos> markedList;
     public static BlockAccessLibrary access;
+//    public static int overlayMessageTime;
 
     public static void load() {
         try (InputStream stream = LibraryRenderer.class.getResourceAsStream(PATH)) {
@@ -50,10 +53,18 @@ public class LibraryRenderer {
 
         } catch (IOException e) {
             e.printStackTrace();
+            return;
         }
 
+//        try {
+//            overlayMessageTime = (Integer) Reflector.getPrivate(Minecraft.getMinecraft().ingameGUI, "overlayMessageTime");
+//        } catch (Exception e) {
+//            e.printStackTrace();
+//            return;
+//        }
+
         for (int i = 0; i < blockList.size(); i++) {
-            if (blockList.get(i).blockState.getBlock().equals(ModBlocks.IMAGINARY_BOOKSHELF_GLOW)) {
+            if (blockList.get(i).blockState.getBlock().equals(ModBlocks.ENTRY_MARKER)) {
                 blockList.set(i, new Template.BlockInfo(blockList.get(i).pos, ModBlocks.IMAGINARY_BOOKSHELF.getDefaultState(), null));
             }
         }
@@ -130,9 +141,11 @@ public class LibraryRenderer {
 
         UUID id = player.getUniqueID();
 
-        if (!Mouse.isButtonDown(1) || seeing.contains(id)) {
-            holding.remove(id);
-            player.sendStatusMessage(new TextComponentString(""), true);
+        if (!Mouse.isButtonDown(1) || !Keyboard.isKeyDown(Keyboard.KEY_LCONTROL) || seeing.contains(id)) {
+            if (holding.containsKey(id)) {
+                player.sendStatusMessage(new TextComponentString(""), true);
+                holding.remove(id);
+            }
             return;
         }
 
@@ -155,13 +168,16 @@ public class LibraryRenderer {
             for (int i = 0; i < 10 - fillAmount; i++) {
                 builderMessage.append("○");
             }
-        } else {
-            holding.remove(id);
-            seeing.add(id);
         }
 
         String message = builderMessage.toString();
         player.sendStatusMessage(new TextComponentString(message), true);
+
+        if (fillAmount == 10) {
+            holding.remove(id);
+            seeing.add(id);
+            player.sendStatusMessage(new TextComponentString(""), true);
+        }
 
         GlStateManager.disableFog();
 

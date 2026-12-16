@@ -1,15 +1,7 @@
 package micromechanica.common.templates;
 
-import micromechanica.util.StorageTypes;
-import net.minecraft.client.util.ITooltipFlag;
+import micromechanica.util.other.StorageTypes;
 import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.world.World;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
-
-import javax.annotation.Nullable;
-import java.util.List;
 
 public abstract class ModMachineBase extends ModItemCapableBase {
 

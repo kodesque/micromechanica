@@ -1,7 +1,7 @@
 package micromechanica.common.init.special;
 
 import micromechanica.common.init.ModItems;
-import micromechanica.common.templates.ModItemBase;
+import micromechanica.util.underlay.templates.ModItemBase;
 import net.minecraft.item.Item;
 import net.minecraft.util.text.Style;
 import net.minecraft.util.text.TextComponentTranslation;

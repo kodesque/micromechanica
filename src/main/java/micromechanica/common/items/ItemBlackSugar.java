@@ -3,8 +3,9 @@ package micromechanica.common.items;
 import micromechanica.common.init.ModItems;
 import micromechanica.common.init.ModPotions;
 import micromechanica.common.init.ModSounds;
-import micromechanica.common.templates.ModItemBase;
-import micromechanica.common.world.ModWorldData;
+import micromechanica.util.underlay.templates.ModItemBase;
+import micromechanica.util.underlay.world.WorldDataUniform;
+import micromechanica.root.ModConfig;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Items;
@@ -18,8 +19,10 @@ import net.minecraft.world.World;
 import net.minecraftforge.event.entity.player.ItemFishedEvent;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+import java.util.UUID;
 
 public class ItemBlackSugar extends ModItemBase {
     public ItemBlackSugar(String name) {
@@ -34,10 +37,11 @@ public class ItemBlackSugar extends ModItemBase {
 
         if (entityplayer == null) return stack;
 
-        ModWorldData data = new ModWorldData();
+        WorldDataUniform data = WorldDataUniform.get(worldIn);
+        ArrayList<UUID> beginners = (ArrayList<UUID>) data.getValue(WorldDataUniform.DataKey.BEGINNERS);
 
-        if (!data.doesAlreadyContain(entityplayer.getUniqueID())) {
-            data.addEntry(entityplayer.getUniqueID());
+        if (ModConfig.ignoreLimitations || !beginners.contains(entityplayer.getUniqueID())) {
+            beginners.add(entityplayer.getUniqueID());
 
             entityplayer.addPotionEffect(new PotionEffect(ModPotions.HAYWIRE, 300));
             entityplayer.addPotionEffect(new PotionEffect(MobEffects.NAUSEA, 300));
@@ -58,10 +62,7 @@ public class ItemBlackSugar extends ModItemBase {
                 return new ItemStack(Items.GLASS_BOTTLE);
             }
 
-            if (entityplayer != null)
-            {
-                entityplayer.inventory.addItemStackToInventory(new ItemStack(Items.GLASS_BOTTLE));
-            }
+            entityplayer.inventory.addItemStackToInventory(new ItemStack(Items.GLASS_BOTTLE));
         }
 
         return stack;
@@ -114,9 +115,10 @@ public class ItemBlackSugar extends ModItemBase {
         EntityPlayer player = event.getEntityPlayer();
         Random rand = player.world.rand;
 
-        ModWorldData data = new ModWorldData();
+        WorldDataUniform data = WorldDataUniform.get(player.world);
+        ArrayList<UUID> beginners = (ArrayList<UUID>) data.getValue(WorldDataUniform.DataKey.BEGINNERS);
 
-        if (!data.doesAlreadyContain(player.getUniqueID())) {
+        if (ModConfig.ignoreLimitations || !beginners.contains(player.getUniqueID())) {
             if (rand.nextInt(100) == 1) {
                 drops.add(new ItemStack(ModItems.BLACK_SUGAR));
             }

@@ -1,12 +1,12 @@
 package micromechanica.common.potions;
 
 import micromechanica.common.init.ModPotions;
-import micromechanica.common.templates.ModPotionBase;
-import micromechanica.network.front.ConsumerPackages;
-import micromechanica.util.foundation.shaders.ShaderHelper;
-import micromechanica.util.foundation.shaders.DefaultShaders;
-import micromechanica.util.foundation.network.Network;
-import micromechanica.util.foundation.network.packets.PacketUniformServer;
+import micromechanica.util.underlay.templates.ModPotionBase;
+import micromechanica.util.underlay.network.ConsumerPackages;
+import micromechanica.util.underlay.shaders.ShaderHelper;
+import micromechanica.util.underlay.shaders.DefaultShaders;
+import micromechanica.util.underlay.network.Network;
+import micromechanica.util.underlay.network.packets.PacketUniformServer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;

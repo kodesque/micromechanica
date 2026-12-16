@@ -1,6 +1,0 @@
-{
-  "parent": "block/cube_all",
-  "textures": {
-    "all": "micromechanica:blocks/bookshelf_imaginary_glow"
-  }
-}

@@ -2,13 +2,12 @@ package micromechanica.util.recipes;
 
 import akka.japi.Pair;
 import micromechanica.common.templates.ModMachineBase;
-import micromechanica.util.StorageTypes;
+import micromechanica.util.other.StorageTypes;
 import net.minecraft.block.Block;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.Ingredient;
 import net.minecraftforge.fluids.Fluid;
-import net.minecraftforge.items.IItemHandler;
 
 public class MachineRecipe {
 

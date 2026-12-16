@@ -1,6 +1,6 @@
 package micromechanica.events.handlers;
 
-import micromechanica.util.PropertyUtils;
+import micromechanica.util.other.PropertyUtils;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.fml.common.Mod;

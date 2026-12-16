@@ -9,7 +9,7 @@ import micromechanica.common.items.tools.ItemMagnifier;
 import micromechanica.common.items.tools.ItemMortar;
 import micromechanica.common.items.tools.ItemNeedle;
 import micromechanica.common.items.tools.ItemSpindle;
-import micromechanica.common.templates.ModItemBase;
+import micromechanica.util.underlay.templates.ModItemBase;
 import micromechanica.common.templates.ModItemVirtualBase;
 import micromechanica.root.Main;
 import net.minecraft.client.renderer.block.model.ModelResourceLocation;

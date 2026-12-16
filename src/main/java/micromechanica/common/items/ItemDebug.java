@@ -1,6 +1,6 @@
 package micromechanica.common.items;
 
-import micromechanica.common.templates.ModItemBase;
+import micromechanica.util.underlay.templates.ModItemBase;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;

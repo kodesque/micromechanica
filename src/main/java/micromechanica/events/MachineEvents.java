@@ -2,11 +2,11 @@ package micromechanica.events;
 
 import micromechanica.common.items.tools.ItemMagnifier;
 import micromechanica.common.templates.ModMachineBase;
-import micromechanica.util.foundation.network.Network;
-import micromechanica.util.foundation.network.packets.PacketUniformServer;
-import micromechanica.network.front.ConsumerPackages;
-import micromechanica.util.PropertyUtils;
-import micromechanica.util.StorageTypes;
+import micromechanica.util.underlay.network.Network;
+import micromechanica.util.underlay.network.packets.PacketUniformServer;
+import micromechanica.util.underlay.network.ConsumerPackages;
+import micromechanica.util.other.PropertyUtils;
+import micromechanica.util.other.StorageTypes;
 import micromechanica.util.recipes.MachineRecipeManager;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.EntityPlayerSP;

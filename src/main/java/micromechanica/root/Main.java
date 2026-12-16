@@ -3,9 +3,9 @@ package micromechanica.root;
 import micromechanica.common.init.ModCapabilities;
 import micromechanica.common.init.special.ModTooltips;
 import micromechanica.common.init.special.ModDictionary;
-import micromechanica.network.back.proxy.CommonProxy;
+import micromechanica.network.CommonProxy;
 import micromechanica.util.guidebook.LibraryRenderer;
-import micromechanica.util.foundation.root.Foundation;
+import micromechanica.util.underlay.root.Underlay;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.Mod.EventHandler;
@@ -26,7 +26,7 @@ public class Main {
 
     public static SimpleNetworkWrapper packetHandler;
 
-    @SidedProxy(clientSide = "micromechanica.network.back.proxy.ClientProxy", serverSide = "micromechanica.network.back.proxy.CommonProxy")
+    @SidedProxy(clientSide = "micromechanica.network.ClientProxy", serverSide = "micromechanica.network.CommonProxy")
     public static CommonProxy proxy;
 
     @Mod.Instance
@@ -38,19 +38,19 @@ public class Main {
         ModConfig.init(event.getSuggestedConfigurationFile());
 
         proxy.preInit(event);
-        Foundation.preInit(event);
+        Underlay.preInit(event);
 
         ModCapabilities.initCapabilities();
     }
 
     @EventHandler
     public void init(FMLInitializationEvent event) {
-        Foundation.init(event);
+        Underlay.init(event);
     }
 
     @EventHandler
     public void postInit(FMLPostInitializationEvent event) {
-        Foundation.postInit(event);
+        Underlay.postInit(event);
 
         ModDictionary.registerOres();
         ModTooltips.initTooltips();

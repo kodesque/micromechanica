@@ -1,5 +1,6 @@
 package micromechanica.common.templates;
 
+import micromechanica.util.underlay.templates.ModItemBase;
 import net.minecraft.entity.Entity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
